@@ -20,7 +20,7 @@ One number matters most: **qualified leads per week**, meaning emails from teams
 | Intake parse success | Share of plain-English entries that give at least one valid line | > 90% |
 | Fields marked "guessed" per intake | Too many means the prompt or form is unclear | < 3 |
 | Price freshness | Days since the catalog was last checked | ≤ 14 |
-| Lighthouse (mobile) | Performance / Accessibility / Best Practices | ≥ 85 / 90 / 90 |
+| Lighthouse (mobile) | Performance / Accessibility / Best Practices | ≥ 85 / 90 / 90 (measured 17 Dec on the live site: 100 / 100 / 100, SEO 100) |
 | p95 intake latency | Slow intake makes people quit | < 4 s |
 
 ## Guardrail metrics

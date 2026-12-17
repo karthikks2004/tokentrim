@@ -43,6 +43,8 @@ The brief was released on 15 Dec 2026 and is due on 21 Dec 2026, 11:59 PM IST. I
 - Share links that carry only the numbers (no email, company or workload names), a dynamic Open Graph image with the saving, and Twitter card tags.
 - Bonus: usage CSV import (parsed in the browser, never uploaded) and an embeddable widget (one script tag).
 - Security headers, all 12 required Markdown files, 30 tests.
+- Deployed on Vercel from GitHub. Lead storage switched on through Supabase's Vercel integration, so no key was ever copied by hand; a test lead from the live site landed in the table.
+- New landing page: a printed-receipt figure that prices the starting workload at build time and shows each lever being cut off the bill, then how it works, the five levers, the price sources and an FAQ.
 
 **Learned:**
 
@@ -51,14 +53,14 @@ The brief was released on 15 Dec 2026 and is due on 21 Dec 2026, 11:59 PM IST. I
 
 **Stuck on:**
 
-- Lighthouse could not run on the build machine (no browser could be installed there), so the scores were measured on the live site after deploy.
+- Lighthouse could not run on the build machine (no browser could be installed there), so I measured it on the live site with PageSpeed Insights: mobile 100 Performance, 100 Accessibility, 100 Best Practices, 100 SEO.
 - The commit rule asks for 5 distinct days. All my commits are from 17 Dec, because that is the only day I worked. I chose not to fake dates.
 
-**Tomorrow:** Away from 18 Dec. Submitted today.
+**Tomorrow:** Away from 18 Dec, so the build was finished today.
 
 ## Day 4 — 2026-12-18
 
-**Hours worked:** 0 — away on a planned trip; the work was submitted on Day 3.
+**Hours worked:** 0 — away on a planned trip; the build was finished on Day 3.
 
 ## Day 5 — 2026-12-19
 
