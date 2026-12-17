@@ -10,6 +10,14 @@ Built for the Credex Round 1 assignment (fictional company: Meterline).
 - **Lighthouse (mobile, live site, 17 Dec):** Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100
 - **Docs:** [Architecture](ARCHITECTURE.md) · [Tests](TESTS.md) · [Pricing sources](PRICING_SOURCES.md) · [Model tiers](MODEL_TIERS.md) · [Prompts](PROMPTS.md) · [Go-to-market](GTM.md) · [Unit economics](UNIT_ECONOMICS.md) · [Metrics](METRICS.md) · [Landing copy](LANDING_COPY.md) · [Customer conversations](CUSTOMER_CONVERSATIONS.md) · [Build log](BUILD_LOG.md) · [Retro](RETRO.md)
 
+## Screenshots
+
+| Landing page | Results |
+| --- | --- |
+| ![Landing page with the example receipt](docs/screenshots/landing.png) | ![Estimated monthly bill and the Meterline offer](docs/screenshots/results.png) |
+| **Action plan and savings by lever** | **On a phone** |
+| ![Ranked action plan and lever chart](docs/screenshots/action-plan.png) | ![Mobile view of the landing page](docs/screenshots/mobile.png) |
+
 ## What it does
 
 1. **Workload form.** Any number of workloads, 26 models across OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI and DeepSeek, each with task type, quality bar, repeated-prompt share and batchable share. Saved in your browser.
