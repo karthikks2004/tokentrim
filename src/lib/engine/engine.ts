@@ -327,6 +327,7 @@ export interface Analysis {
   alreadyEfficient: boolean;
   /** True when the saving is big enough to pitch Meterline (over $1,000/mo). */
   meterlineFit: boolean;
+  allowProviderSwitch: boolean;
 }
 
 export function analyse(
@@ -354,5 +355,6 @@ export function analyse(
       savingBeforeCommitment < 50 ||
       (currentMonthly > 0 && savingBeforeCommitment / currentMonthly < 0.1),
     meterlineFit: savingMonthly > 1000,
+    allowProviderSwitch: options.allowProviderSwitch ?? DEFAULT_OPTIONS.allowProviderSwitch,
   };
 }

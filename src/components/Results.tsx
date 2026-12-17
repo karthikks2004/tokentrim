@@ -1,6 +1,8 @@
 import { LEVER_LABELS, LEVER_ORDER, type Analysis } from "@/lib/engine/engine";
 import { PROVIDERS } from "@/lib/pricing/catalog";
 import { pct, usd } from "@/lib/ui/format";
+import { savingRange } from "@/lib/engine/actions";
+import { ActionPlan } from "./ActionPlan";
 
 interface Props {
   analysis: Analysis;
@@ -11,6 +13,7 @@ interface Props {
 export function Results({ analysis: a, children }: Props) {
   const share = a.currentMonthly > 0 ? a.savingMonthly / a.currentMonthly : 0;
   const maxLever = Math.max(...LEVER_ORDER.map((l) => a.byLever[l]), 1);
+  const range = savingRange(a.lines.map((r) => r.line), a.allowProviderSwitch);
 
   return (
     <section aria-labelledby="results-heading" className="space-y-8">
@@ -34,6 +37,9 @@ export function Results({ analysis: a, children }: Props) {
         </dl>
         <p className="mt-4 text-sm text-indigo-100">
           That is {usd(a.savingMonthly * 12)} a year. Without Meterline, the changes you can make yourself save {usd(a.savingBeforeCommitment)} a month.
+          {range.low < range.expected - 0.5 && (
+            <> If your cache hits less often and fewer requests are simple, expect at least {usd(range.low)} a month.</>
+          )}
         </p>
       </div>
 
@@ -54,6 +60,8 @@ export function Results({ analysis: a, children }: Props) {
       ) : null}
 
       {children}
+
+      <ActionPlan analysis={a} />
 
       <div>
         <h3 className="text-lg font-semibold text-slate-900">Where the savings come from</h3>
