@@ -17,3 +17,8 @@ create index if not exists leads_email_idx on public.leads (email);
 -- Row-level security on, with no policies: only the server's service-role key
 -- can read or write. The public anon key sees nothing.
 alter table public.leads enable row level security;
+
+-- Only the server may write. New projects may not grant API access to new
+-- tables by default, so grant the server role exactly what it needs.
+revoke all on public.leads from anon, authenticated;
+grant select, insert on public.leads to service_role;
