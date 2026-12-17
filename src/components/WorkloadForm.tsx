@@ -15,6 +15,7 @@ interface Props {
   lines: WorkloadLine[];
   allowProviderSwitch: boolean;
   errors: Record<string, string>;
+  inferred: Record<string, string[]>;
   onChange: (lines: WorkloadLine[]) => void;
   onToggleSwitch: (value: boolean) => void;
   onAdd: () => void;
@@ -24,6 +25,13 @@ interface Props {
 
 const field = "mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-200";
 const label = "block text-sm font-medium text-slate-700";
+
+function Guess({ show }: { show: boolean }) {
+  if (!show) return null;
+  return (
+    <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-900">guessed</span>
+  );
+}
 
 export function WorkloadForm(props: Props) {
   const { lines, errors } = props;
@@ -48,6 +56,7 @@ export function WorkloadForm(props: Props) {
     >
       {lines.map((l, i) => {
         const p = `${l.id}-`;
+        const g = (k: string) => (props.inferred[l.id] ?? []).includes(k);
         return (
           <fieldset key={l.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
             <legend className="px-1 text-base font-semibold text-slate-900">
@@ -60,7 +69,7 @@ export function WorkloadForm(props: Props) {
                   onChange={(e) => update(l.id, { label: e.target.value })} />
               </div>
               <div>
-                <label className={label} htmlFor={p + "model"}>Model you use today</label>
+                <label className={label} htmlFor={p + "model"}>Model you use today<Guess show={g("modelId")} /></label>
                 <select id={p + "model"} className={field} value={l.modelId}
                   onChange={(e) => update(l.id, { modelId: e.target.value })}>
                   {providerIds.map((pid) => (
@@ -73,32 +82,32 @@ export function WorkloadForm(props: Props) {
                 </select>
               </div>
               <div>
-                <label className={label} htmlFor={p + "req"}>Requests per month</label>
+                <label className={label} htmlFor={p + "req"}>Requests per month<Guess show={g("requestsPerMonth")} /></label>
                 <input id={p + "req"} className={field} type="number" inputMode="numeric" min={0} step={1000}
                   value={l.requestsPerMonth}
                   onChange={(e) => update(l.id, { requestsPerMonth: Math.round(num(e.target.value)) })} />
               </div>
               <div>
-                <label className={label} htmlFor={p + "in"}>Average input tokens per request</label>
+                <label className={label} htmlFor={p + "in"}>Average input tokens per request<Guess show={g("avgInputTokens")} /></label>
                 <input id={p + "in"} className={field} type="number" inputMode="numeric" min={0}
                   value={l.avgInputTokens}
                   onChange={(e) => update(l.id, { avgInputTokens: num(e.target.value) })} />
               </div>
               <div>
-                <label className={label} htmlFor={p + "out"}>Average output tokens per request</label>
+                <label className={label} htmlFor={p + "out"}>Average output tokens per request<Guess show={g("avgOutputTokens")} /></label>
                 <input id={p + "out"} className={field} type="number" inputMode="numeric" min={0}
                   value={l.avgOutputTokens}
                   onChange={(e) => update(l.id, { avgOutputTokens: num(e.target.value) })} />
               </div>
               <div>
-                <label className={label} htmlFor={p + "task"}>Task type</label>
+                <label className={label} htmlFor={p + "task"}>Task type<Guess show={g("taskType")} /></label>
                 <select id={p + "task"} className={field} value={l.taskType}
                   onChange={(e) => update(l.id, { taskType: e.target.value as WorkloadLine["taskType"] })}>
                   {TASK_TYPES.map((t) => <option key={t} value={t}>{TASK_LABELS[t]}</option>)}
                 </select>
               </div>
               <div>
-                <label className={label} htmlFor={p + "quality"}>Quality you need</label>
+                <label className={label} htmlFor={p + "quality"}>Quality you need<Guess show={g("quality")} /></label>
                 <select id={p + "quality"} className={field} value={l.quality}
                   onChange={(e) => update(l.id, { quality: e.target.value as WorkloadLine["quality"] })}>
                   {QUALITY_LEVELS.map((q) => <option key={q} value={q}>{QUALITY_LABELS[q]}</option>)}
@@ -106,7 +115,7 @@ export function WorkloadForm(props: Props) {
               </div>
               <div>
                 <label className={label} htmlFor={p + "prefix"}>
-                  Share of each prompt that repeats: {Math.round(l.repeatedPrefixShare * 100)}%
+                  Share of each prompt that repeats: {Math.round(l.repeatedPrefixShare * 100)}%<Guess show={g("repeatedPrefixShare")} />
                 </label>
                 <input id={p + "prefix"} className="mt-3 w-full accent-indigo-600" type="range" min={0} max={100} step={5}
                   value={Math.round(l.repeatedPrefixShare * 100)}
@@ -115,7 +124,7 @@ export function WorkloadForm(props: Props) {
               </div>
               <div>
                 <label className={label} htmlFor={p + "batch"}>
-                  Share of requests that can wait hours: {Math.round(l.batchableShare * 100)}%
+                  Share of requests that can wait hours: {Math.round(l.batchableShare * 100)}%<Guess show={g("batchableShare")} />
                 </label>
                 <input id={p + "batch"} className="mt-3 w-full accent-indigo-600" type="range" min={0} max={100} step={5}
                   value={Math.round(l.batchableShare * 100)}

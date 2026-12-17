@@ -5,6 +5,7 @@ import { analyse, type Analysis } from "@/lib/engine/engine";
 import { WorkloadLineSchema, type WorkloadLine } from "@/lib/engine/schema";
 import { loadState, newLine, saveState } from "@/lib/ui/storage";
 import { WorkloadForm } from "./WorkloadForm";
+import { IntakeBox } from "./IntakeBox";
 import { Results } from "./Results";
 
 export function Calculator() {
@@ -13,6 +14,7 @@ export function Calculator() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [inferred, setInferred] = useState<Record<string, string[]>>({});
 
   useEffect(() => {
     const saved = loadState();
@@ -46,7 +48,15 @@ export function Calculator() {
 
   return (
     <div className="space-y-10">
+      <IntakeBox
+        onFilled={(filled) => {
+          setLines(filled.map((f) => f.line));
+          setInferred(Object.fromEntries(filled.map((f) => [f.line.id, f.inferred])));
+          setAnalysis(null);
+        }}
+      />
       <WorkloadForm
+        inferred={inferred}
         lines={lines}
         allowProviderSwitch={allowSwitch}
         errors={errors}
