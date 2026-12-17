@@ -12,6 +12,8 @@ export function LeadCapture({ workload, priceDrop }: Props) {
   const id = useId();
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
+  const [role, setRole] = useState("");
+  const [spendBand, setSpendBand] = useState("");
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [state, setState] = useState<{ kind: "idle" | "busy" | "done" | "error"; msg?: string }>({ kind: "idle" });
@@ -23,7 +25,7 @@ export function LeadCapture({ workload, priceDrop }: Props) {
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, company, consent, website, workload, kind: priceDrop ? "price-drop" : "report" }),
+        body: JSON.stringify({ email, company, role, spendBand, consent, website, workload, kind: priceDrop ? "price-drop" : "report" }),
       });
       const data = (await res.json()) as { ok: boolean; error?: string; emailed?: boolean };
       if (!data.ok) return setState({ kind: "error", msg: data.error ?? "Please try again." });
@@ -61,6 +63,23 @@ export function LeadCapture({ workload, priceDrop }: Props) {
           <input id={`${id}-company`} type="text" maxLength={100} autoComplete="organization" value={company}
             onChange={(e) => setCompany(e.target.value)}
             className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900" />
+        </div>
+        <div>
+          <label htmlFor={`${id}-role`} className="block text-sm font-medium text-slate-800">Role (optional)</label>
+          <input id={`${id}-role`} type="text" maxLength={80} autoComplete="organization-title" value={role}
+            onChange={(e) => setRole(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900" />
+        </div>
+        <div>
+          <label htmlFor={`${id}-spend`} className="block text-sm font-medium text-slate-800">Monthly LLM spend (optional)</label>
+          <select id={`${id}-spend`} value={spendBand} onChange={(e) => setSpendBand(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900">
+            <option value="">Prefer not to say</option>
+            <option value="under-1k">Under $1k</option>
+            <option value="1k-10k">$1k to $10k</option>
+            <option value="10k-50k">$10k to $50k</option>
+            <option value="50k-plus">Over $50k</option>
+          </select>
         </div>
       </div>
       <div className="hidden" aria-hidden="true">

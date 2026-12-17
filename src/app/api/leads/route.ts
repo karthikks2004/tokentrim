@@ -42,6 +42,8 @@ export async function POST(req: Request) {
   const saved = await saveLead({
     email: lead.email,
     company: lead.company,
+    role: lead.role,
+    spend_band: lead.spendBand,
     kind: lead.kind,
     workload: lead.workload,
     monthly_spend: Math.round(a.currentMonthly * 100) / 100,

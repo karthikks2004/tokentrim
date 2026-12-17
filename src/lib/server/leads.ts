@@ -9,6 +9,8 @@ import { usd } from "../ui/format";
 export interface StoredLead {
   email: string;
   company: string;
+  role: string;
+  spend_band: string;
   kind: "report" | "price-drop";
   workload: string;
   monthly_spend: number;
