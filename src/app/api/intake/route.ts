@@ -59,6 +59,7 @@ export async function POST(req: Request) {
   }
 
   if (!res.ok) {
+    console.error(`intake: model API returned ${res.status}`);
     return NextResponse.json({ error: "The AI could not read that. Please use the form." }, { status: 502 });
   }
 

@@ -48,8 +48,13 @@ export async function POST(req: Request) {
     monthly_saving: Math.round(a.savingMonthly * 100) / 100,
   });
   if (saved === "off") return fail(503, "Saving emails is switched off on this copy of the site.");
-  if (saved === "failed") return fail(502, "We could not save that just now. Please try again.");
+  if (saved === "failed") {
+    // Log the event only, never the email address.
+    console.error("leads: database write failed");
+    return fail(502, "We could not save that just now. Please try again.");
+  }
 
   const sent = await sendEmail(lead.email, reportEmail(a, `${siteUrl()}/r?w=${lead.workload}`, lead.kind));
+  if (sent === "failed") console.error("leads: email send failed");
   return NextResponse.json({ ok: true, emailed: sent === "sent" });
 }
