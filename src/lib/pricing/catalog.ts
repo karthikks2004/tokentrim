@@ -8,6 +8,7 @@ export const TIER_RANK: Record<Tier, number> = { small: 0, mid: 1, flagship: 2 }
 
 export type ProviderId =
   | "openai"
+  | "anthropic"
   | "google"
   | "mistral"
   | "groq"
@@ -49,6 +50,15 @@ export const PROVIDERS: Record<ProviderId, ProviderInfo> = {
     batchStacksWithCache: true,
     cacheWriteMultiplier: 1.25,
     notes: "Batch halves every price, cached input included.",
+  },
+  anthropic: {
+    id: "anthropic",
+    name: "Anthropic",
+    sourceUrl: "https://platform.claude.com/docs/en/about-claude/pricing",
+    batchDiscount: 0.5,
+    batchStacksWithCache: true,
+    cacheWriteMultiplier: 1.25,
+    notes: "5-minute cache writes cost 1.25x input. Batch is 50% off and stacks with caching.",
   },
   google: {
     id: "google",
@@ -104,6 +114,11 @@ export const MODELS: ModelPrice[] = [
   { id: "gpt-6.2-sol", provider: "openai", name: "GPT-6.2 Sol", tier: "mid", input: 2, output: 10, cachedInput: 0.1 },
   { id: "gpt-6.1-terra", provider: "openai", name: "GPT-6.1 Terra", tier: "mid", input: 1, output: 5, cachedInput: 0.05 },
   { id: "gpt-6-luna", provider: "openai", name: "GPT-6 Luna", tier: "small", input: 0.1, output: 0.5, cachedInput: 0.01 },
+  // Anthropic
+  { id: "fable-5.2", provider: "anthropic", name: "Fable 5.2", tier: "flagship", input: 8, output: 40, cachedInput: 0.2 },
+  { id: "opus-5.5", provider: "anthropic", name: "Opus 5.5", tier: "flagship", input: 4, output: 20, cachedInput: 0.2 },
+  { id: "sonnet-5.5", provider: "anthropic", name: "Sonnet 5.5", tier: "mid", input: 2, output: 10, cachedInput: 0.1 },
+  { id: "haiku-5.5", provider: "anthropic", name: "Haiku 5.5", tier: "small", input: 0.1, output: 0.5, cachedInput: 0.01 },
   // Google
   { id: "gemini-4-carbon", provider: "google", name: "Gemini 4 Carbon", tier: "flagship", input: 4, output: 20, cachedInput: 0.2 },
   { id: "gemini-4-neon", provider: "google", name: "Gemini 4 Neon", tier: "flagship", input: 3, output: 15, cachedInput: 0.15 },
