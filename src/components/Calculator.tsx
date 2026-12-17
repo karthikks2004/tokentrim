@@ -6,6 +6,7 @@ import { WorkloadLineSchema, type WorkloadLine } from "@/lib/engine/schema";
 import { loadState, newLine, saveState } from "@/lib/ui/storage";
 import { WorkloadForm } from "./WorkloadForm";
 import { IntakeBox } from "./IntakeBox";
+import { UsageImport } from "./UsageImport";
 import { Results } from "./Results";
 import { ShareLink } from "./ShareLink";
 import { LeadCapture } from "./LeadCapture";
@@ -33,6 +34,12 @@ export function Calculator() {
     if (loaded) saveState({ lines, allowProviderSwitch: allowSwitch });
   }, [lines, allowSwitch, loaded]);
 
+  function fill(filled: { line: WorkloadLine; inferred: (keyof WorkloadLine)[] }[]) {
+    setLines(filled.map((f) => f.line));
+    setInferred(Object.fromEntries(filled.map((f) => [f.line.id, f.inferred as string[]])));
+    setAnalysis(null);
+  }
+
   function submit() {
     const errs: Record<string, string> = {};
     for (const l of lines) {
@@ -53,13 +60,8 @@ export function Calculator() {
 
   return (
     <div className="space-y-10">
-      <IntakeBox
-        onFilled={(filled) => {
-          setLines(filled.map((f) => f.line));
-          setInferred(Object.fromEntries(filled.map((f) => [f.line.id, f.inferred])));
-          setAnalysis(null);
-        }}
-      />
+      <IntakeBox onFilled={fill} />
+      <UsageImport onFilled={fill} />
       <WorkloadForm
         inferred={inferred}
         lines={lines}
