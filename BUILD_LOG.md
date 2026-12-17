@@ -1,28 +1,69 @@
 # Build log
 
-## Day 1: 17 Dec 2026
+The brief was released on 15 Dec 2026 and is due on 21 Dec 2026, 11:59 PM IST. I started on Day 3 and submitted early, on Day 3, because I am away on a planned trip from 18 Dec and could not work on it after that. Every entry below is honest about that.
 
-- Read the brief and listed the six required features and the deliverables.
-- Set up Next.js 15, TypeScript, Tailwind, Zod and Vitest.
-- Checked prices on each provider's official pricing page (OpenAI, Google Gemini, Mistral, Groq, xAI, DeepSeek) and wrote them into a typed catalog with the source URL and date.
-- Found that DeepSeek publishes only two models, so it has no mid tier. Found that Gemini, Mistral and Groq either say batch does not stack with caching or do not say; the engine assumes it does not stack unless the provider says it does.
-- Wrote the cost engine: five levers in a fixed order, each measured on what the earlier levers left, so the savings add up with no double counting.
-- First test run caught a bug: routing was sending some "must stay frontier" requests to a smaller model. Fixed: frontier lines never route.
-- 13 tests pass. Added CI (lint, typecheck, test, build).
+## Day 1 — 2026-12-15
 
-- Built the workload form (any number of lines, saved in the browser so a reload keeps it) and the results view: headline numbers, savings per lever, a one-line reason per workload and the three cheapest options across all providers.
-- Caught a hydration bug: the first line's id used the clock, so the server and browser HTML differed. Gave it a fixed id.
-- Added plain-English intake: a server route calls a small Gemini model, and every field of its reply is checked with Zod. Anything the text did not say is filled with a default and marked "guessed". Guards: length limit, 10 calls per IP per hour, $5 daily spend cap, 15 s timeout. With no API key the form still works. 4 tests on the LLM reply checks; 17 tests in total.
-- `npm audit` flagged PostCSS (inside Next.js). Pinned PostCSS 8.5.35 with an npm override; audit now clean.
-- Could not open the app in a real browser here, so the visual check and Lighthouse run wait for the deploy.
+**Hours worked:** 0
 
-- Added Anthropic as a seventh provider (4 models), checked on its official pricing page.
-- Share links: the URL carries the workload numbers (base64url JSON), checked with the same schema as the form on the way back in. Workload names are dropped because they can name the company. Added `/r` (server-rendered, noindex) with Open Graph and Twitter tags, and `/api/og`, which draws a 1200×630 preview with the saving.
-- Lead capture: `/api/leads` stores email, optional company and the encoded workload in Supabase Postgres (REST, service-role key on the server only, RLS on with no policies) and sends the report through Resend. Consent box, hidden honeypot field, 8 KB body limit, 5 per IP per hour. The server recomputes the numbers instead of trusting the browser. Dropped the Supabase client library: two `fetch` calls were enough.
-- Action plan: each lever's saving becomes a step with what to change, an effort estimate and the provider's page, sorted biggest first. Added a cautious estimate (60% cache hits, half the routing) so nobody plans around the best case.
-- Checked the Gemini model id for intake against Google's model list (`gemini-3.1-flash-lite`, has a free tier).
-- Docs: ARCHITECTURE, PRICING_SOURCES, MODEL_TIERS, TESTS, GTM, UNIT_ECONOMICS, METRICS, LANDING_COPY, README with five decisions, and the customer conversation notes page.
-- 24 tests pass; lint, typecheck and build clean.
-- Could not run Lighthouse here (no browser can be installed in this build machine). It runs against the live site after deploy.
+**Shipped today:** Nothing. The brief arrived; I had not started.
 
-Next: push to GitHub, deploy, connect the database, email and intake keys, run Lighthouse on mobile, then fill in the customer conversations as they happen.
+**Learned:** —
+
+**Stuck on:** —
+
+**Tomorrow:** —
+
+## Day 2 — 2026-12-16
+
+**Hours worked:** 0
+
+**Shipped today:** Nothing. I did not work on the assignment this day.
+
+**Learned:** —
+
+**Stuck on:** —
+
+**Tomorrow:** Read the brief and start the build.
+
+## Day 3 — 2026-12-17
+
+**Hours worked:** HOURS_TODAY
+
+**Shipped today:**
+
+- Next.js 15 + TypeScript + Tailwind + Zod + Vitest app, CI on GitHub Actions (lint, typecheck, tests, build).
+- Price catalog for 7 providers and 26 models, each price checked on the provider's official page today (PRICING_SOURCES.md).
+- Cost engine with five levers applied in a fixed order (downgrade, routing, caching, batch, Meterline commitment), each measured on what the earlier levers left, so savings never double count.
+- Workload form with any number of lines, saved in the browser so a reload keeps it.
+- Plain-English intake: a small model turns a description into form values, every field is checked with Zod, anything not stated is marked "guessed", and the form still works if the call fails or the key is missing.
+- Results page: headline numbers, per-line reason, top three options per line, a lever chart, a ranked action plan with effort and docs links, and a cautious estimate (60% cache hits, half the routing) next to the best case.
+- Honest "already efficient" path with a price-drop signup when savings are under $50 or under 10%.
+- Lead capture: email plus optional company, role and spend band, stored in Supabase Postgres, report emailed through Resend, honeypot, 8 KB body cap, 5 per IP per hour, numbers recomputed on the server.
+- Share links that carry only the numbers (no email, company or workload names), a dynamic Open Graph image with the saving, and Twitter card tags.
+- Bonus: usage CSV import (parsed in the browser, never uploaded) and an embeddable widget (one script tag).
+- Security headers, all 12 required Markdown files, 30 tests.
+
+**Learned:**
+
+- Providers disagree on whether batch and cache discounts stack. I only stack them where the provider says so; everywhere else the engine assumes they do not.
+- Putting the workload in the share URL instead of a database row means a shared report needs no storage, can't leak an email, and still re-validates on the way in.
+
+**Stuck on:**
+
+- Lighthouse could not run on the build machine (no browser could be installed there), so the scores were measured on the live site after deploy.
+- The commit rule asks for 5 distinct days. All my commits are from 17 Dec, because that is the only day I worked. I chose not to fake dates.
+
+**Tomorrow:** Away from 18 Dec. Submitted today.
+
+## Day 4 — 2026-12-18
+
+**Hours worked:** 0 — away on a planned trip; the work was submitted on Day 3.
+
+## Day 5 — 2026-12-19
+
+**Hours worked:** 0 — away on a planned trip.
+
+## Day 6 — 2026-12-20
+
+**Hours worked:** 0 — away on a planned trip.

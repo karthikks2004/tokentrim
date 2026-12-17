@@ -1,8 +1,8 @@
 # Tests
 
-Run them with `npm test` (Vitest). CI runs lint, typecheck, tests and a production build on every push (`.github/workflows/ci.yml`).
+Run them all with `npm test` (Vitest), or one file with `npx vitest run src/lib/engine/engine.test.ts`. CI runs lint, typecheck, tests and a production build on every push (`.github/workflows/ci.yml`).
 
-**24 tests in 5 files.** 13 cover the cost engine, 3 the action plan, 4 the LLM reply checks, 2 share links and 2 the lead form.
+**30 tests in 6 files.** 13 cover the cost engine, 3 the action plan, 4 the LLM reply checks, 2 share links, 3 the lead form and 5 the usage CSV import.
 
 ## Cost engine (`src/lib/engine/engine.test.ts`)
 
@@ -54,6 +54,19 @@ The intake model's reply is never trusted. These tests feed the parser the kinds
 | --- | --- |
 | 23 | Normalises the email and defaults the optional fields |
 | 24 | Rejects missing consent, a bad email and oversized fields |
+| 25 | Accepts only the listed spend bands and caps the role length |
+
+## Usage CSV import (`src/lib/usage/csv.test.ts`)
+
+The import is plain parsing, no LLM, so it is tested like the engine.
+
+| # | Test |
+| --- | --- |
+| 26 | Splits quoted cells that hold commas and escaped quotes |
+| 27 | Matches console model names with date suffixes or prefixes to catalog ids, and returns null for unknown models |
+| 28 | Sums rows per model, scales a 15-day file to 30 days and reads the cached share of input |
+| 29 | Adds cache reads to input when the export lists them in a separate column |
+| 30 | Refuses a file without model, input and output columns |
 
 ## Checked by hand
 

@@ -15,8 +15,10 @@ Built for the Credex Round 1 assignment (fictional company: Meterline).
 2. **Plain-English intake.** "200k support chats a month on GPT-6.3 Astra, half the prompt is the same system text" becomes form values. Every field the text did not state is marked *guessed*. The model's reply is checked field by field; if anything fails, you get the form.
 3. **Deterministic engine.** Five levers, in order: right-size the model, route easy requests down a tier, prompt caching, batch API, Meterline committed capacity. Each lever is measured on what the earlier ones left, so nothing is counted twice.
 4. **Results.** Today vs after, saving per lever, a one-line reason per workload, the three cheapest options across all providers, a **ranked action plan**, and a **cautious estimate** next to the expected one. Meterline is pitched only above $1,000/month saved; under $50 (or 10%) you are told honestly that you are already lean, and offered price-drop alerts.
-5. **Lead capture.** Email the report or join the price-drop list. Stored in Postgres, sent by transactional email, with consent, a honeypot, length limits and a per-IP rate limit. Numbers are recomputed on the server.
-6. **Share links.** `/r?w=…` rebuilds the report from numbers alone (no email, company or workload names), with a dynamic Open Graph image and Twitter card.
+5. **Lead capture.** Email the report or join the price-drop list, with optional company, role and monthly spend band. Stored in Postgres, sent by transactional email, with consent, a honeypot, length limits and a per-IP rate limit. Numbers are recomputed on the server.
+6. **Usage CSV import.** Drop a usage export from your provider's console; it is read in your browser (never uploaded), grouped by model and scaled to 30 days. Anything the file can't tell (task type, quality bar) is marked *guessed*.
+7. **Embeddable widget.** One script tag (`<script src="…/embed.js"></script>`) puts a small calculator in any blog post. Only `/embed` may be framed; every other page sends `frame-ancestors 'none'`.
+8. **Share links.** `/r?w=…` rebuilds the report from numbers alone (no email, company or workload names), with a dynamic Open Graph image and Twitter card.
 
 ## Run it locally
 
@@ -24,7 +26,7 @@ Built for the Credex Round 1 assignment (fictional company: Meterline).
 npm ci
 cp .env.example .env.local   # optional: every key is optional
 npm run dev                  # http://localhost:3000
-npm test                     # 24 tests
+npm test                     # 30 tests
 npm run lint && npm run typecheck && npm run build
 ```
 
