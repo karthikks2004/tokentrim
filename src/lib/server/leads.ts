@@ -3,7 +3,8 @@ import type { Analysis } from "../engine/engine";
 import { usd } from "../ui/format";
 
 // Leads go to a Supabase Postgres table through its REST API, using the
-// service-role key on the server only. Row-level security is on with no
+// server-only secret key (SUPABASE_SECRET_KEY, set by Supabase's Vercel
+// integration) or the older SUPABASE_SERVICE_ROLE_KEY. Row-level security is on with no
 // policies, so the public anon key can never read the table.
 
 export interface StoredLead {
@@ -19,14 +20,17 @@ export interface StoredLead {
 
 export async function saveLead(lead: StoredLead): Promise<"saved" | "off" | "failed"> {
   const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return "off";
+  // New-style secret keys (sb_secret_...) go in the apikey header only; the
+  // older JWT service-role key also needs to be the bearer token.
+  const auth: Record<string, string> = key.startsWith("sb_") ? {} : { Authorization: `Bearer ${key}` };
   try {
     const res = await fetch(`${url.replace(/\/+$/, "")}/rest/v1/leads`, {
       method: "POST",
       headers: {
         apikey: key,
-        Authorization: `Bearer ${key}`,
+        ...auth,
         "Content-Type": "application/json",
         Prefer: "return=minimal",
       },

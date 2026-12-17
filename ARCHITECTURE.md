@@ -45,7 +45,7 @@ The math is cheap and deterministic, so it runs where the user is: instant resul
 - Workloads are stored only in the user's own browser (localStorage) until they choose to share or email.
 - A share link carries numbers only. Workload names are dropped because a name like "Acme refunds bot" can identify the company.
 - A lead row stores the email, an optional company, the encoded workload and two totals. Nothing else.
-- Keys (`GEMINI_API_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`) are read only in server code. The `server-only` package makes the build fail if a server module is imported into the browser. `.env*` is git-ignored; `.env.example` lists names only.
+- Keys (`GEMINI_API_KEY`, `SUPABASE_SECRET_KEY` (or the older `SUPABASE_SERVICE_ROLE_KEY`), `RESEND_API_KEY`) are read only in server code. The `server-only` package makes the build fail if a server module is imported into the browser. `.env*` is git-ignored; `.env.example` lists names only.
 
 ## Known limits and what changes at scale
 
