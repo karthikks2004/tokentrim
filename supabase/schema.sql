@@ -1,0 +1,17 @@
+-- Run once in the Supabase SQL editor.
+create table if not exists public.leads (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  email text not null check (char_length(email) <= 254),
+  company text not null default '' check (char_length(company) <= 100),
+  kind text not null check (kind in ('report', 'price-drop')),
+  workload text not null check (char_length(workload) <= 4000),
+  monthly_spend numeric(14, 2) not null,
+  monthly_saving numeric(14, 2) not null
+);
+
+create index if not exists leads_email_idx on public.leads (email);
+
+-- Row-level security on, with no policies: only the server's service-role key
+-- can read or write. The public anon key sees nothing.
+alter table public.leads enable row level security;

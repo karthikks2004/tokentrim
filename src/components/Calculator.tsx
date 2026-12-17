@@ -8,6 +8,8 @@ import { WorkloadForm } from "./WorkloadForm";
 import { IntakeBox } from "./IntakeBox";
 import { Results } from "./Results";
 import { ShareLink } from "./ShareLink";
+import { LeadCapture } from "./LeadCapture";
+import { encodeWorkload } from "@/lib/share/codec";
 
 export function Calculator() {
   const [lines, setLines] = useState<WorkloadLine[]>(() => [newLine(1)]);
@@ -72,6 +74,7 @@ export function Calculator() {
       <div id="results" aria-live="polite">
         {analysis && analysed && (
           <Results analysis={analysis}>
+            <LeadCapture workload={encodeWorkload(analysed)} priceDrop={analysis.alreadyEfficient} />
             <ShareLink workload={analysed} />
           </Results>
         )}
