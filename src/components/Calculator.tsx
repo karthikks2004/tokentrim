@@ -7,12 +7,14 @@ import { loadState, newLine, saveState } from "@/lib/ui/storage";
 import { WorkloadForm } from "./WorkloadForm";
 import { IntakeBox } from "./IntakeBox";
 import { Results } from "./Results";
+import { ShareLink } from "./ShareLink";
 
 export function Calculator() {
   const [lines, setLines] = useState<WorkloadLine[]>(() => [newLine(1)]);
   const [allowSwitch, setAllowSwitch] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [analysed, setAnalysed] = useState<{ lines: WorkloadLine[]; allowProviderSwitch: boolean } | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [inferred, setInferred] = useState<Record<string, string[]>>({});
 
@@ -41,6 +43,7 @@ export function Calculator() {
       return;
     }
     setAnalysis(analyse(lines, { allowProviderSwitch: allowSwitch }));
+    setAnalysed({ lines, allowProviderSwitch: allowSwitch });
     requestAnimationFrame(() =>
       document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" }),
     );
@@ -67,7 +70,11 @@ export function Calculator() {
         onSubmit={submit}
       />
       <div id="results" aria-live="polite">
-        {analysis && <Results analysis={analysis} />}
+        {analysis && analysed && (
+          <Results analysis={analysis}>
+            <ShareLink workload={analysed} />
+          </Results>
+        )}
       </div>
     </div>
   );
