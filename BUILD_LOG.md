@@ -10,4 +10,10 @@
 - First test run caught a bug: routing was sending some "must stay frontier" requests to a smaller model. Fixed: frontier lines never route.
 - 13 tests pass. Added CI (lint, typecheck, test, build).
 
-Next: plain-English intake with schema checks, the workload form, and the results page.
+- Built the workload form (any number of lines, saved in the browser so a reload keeps it) and the results view: headline numbers, savings per lever, a one-line reason per workload and the three cheapest options across all providers.
+- Caught a hydration bug: the first line's id used the clock, so the server and browser HTML differed. Gave it a fixed id.
+- Added plain-English intake: a server route calls a small Gemini model, and every field of its reply is checked with Zod. Anything the text did not say is filled with a default and marked "guessed". Guards: length limit, 10 calls per IP per hour, $5 daily spend cap, 15 s timeout. With no API key the form still works. 4 tests on the LLM reply checks; 17 tests in total.
+- `npm audit` flagged PostCSS (inside Next.js). Pinned PostCSS 8.5.35 with an npm override; audit now clean.
+- Could not open the app in a real browser here, so the visual check and Lighthouse run wait for the deploy.
+
+Next: shareable result URL with an OG image, then email capture once the database and email accounts exist.
