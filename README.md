@@ -6,7 +6,7 @@ Describe your workloads (or type them in plain English). TokenTrim prices them o
 
 Built for the Credex Round 1 assignment (fictional company: Meterline).
 
-- **Live site:** _added after deploy_
+- **Live site:** https://tokentrim-taupe.vercel.app
 - **Docs:** [Architecture](ARCHITECTURE.md) · [Tests](TESTS.md) · [Pricing sources](PRICING_SOURCES.md) · [Model tiers](MODEL_TIERS.md) · [Prompts](PROMPTS.md) · [Go-to-market](GTM.md) · [Unit economics](UNIT_ECONOMICS.md) · [Metrics](METRICS.md) · [Landing copy](LANDING_COPY.md) · [Customer conversations](CUSTOMER_CONVERSATIONS.md) · [Build log](BUILD_LOG.md) · [Retro](RETRO.md)
 
 ## What it does
