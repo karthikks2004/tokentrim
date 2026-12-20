@@ -1,6 +1,6 @@
 # Build log
 
-The brief was released on 15 Dec 2026 and is due on 21 Dec 2026, 11:59 PM IST. I started on Day 3 and submitted early, on Day 3, because I am away on a planned trip from 18 Dec and could not work on it after that. Every entry below is honest about that.
+The brief was released on 15 Dec 2026 and is due on 21 Dec 2026, 11:59 PM IST. I started on Day 3 and finished the build that day, because I am away on a planned trip from 18 Dec and could not work on it after that. Every entry below is honest about that.
 
 ## Day 1 — 2026-12-15
 
@@ -42,7 +42,7 @@ The brief was released on 15 Dec 2026 and is due on 21 Dec 2026, 11:59 PM IST. I
 - Lead capture: email plus optional company, role and spend band, stored in Supabase Postgres, report emailed through Resend, honeypot, 8 KB body cap, 5 per IP per hour, numbers recomputed on the server.
 - Share links that carry only the numbers (no email, company or workload names), a dynamic Open Graph image with the saving, and Twitter card tags.
 - Bonus: usage CSV import (parsed in the browser, never uploaded) and an embeddable widget (one script tag).
-- Security headers, all 12 required Markdown files, 30 tests.
+- Security headers, the required Markdown files, 30 tests.
 - Deployed on Vercel from GitHub. Lead storage switched on through Supabase's Vercel integration, so no key was ever copied by hand; a test lead from the live site landed in the table.
 - New landing page: a printed-receipt figure that prices the starting workload at build time and shows each lever being cut off the bill, then how it works, the five levers, the price sources and an FAQ.
 
